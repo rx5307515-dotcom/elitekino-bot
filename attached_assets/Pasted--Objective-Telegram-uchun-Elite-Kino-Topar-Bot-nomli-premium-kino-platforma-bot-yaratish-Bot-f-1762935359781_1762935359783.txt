@@ -1,0 +1,161 @@
+🔥 Objective:
+Telegram uchun “Elite Kino Topar Bot” nomli premium kino platforma-bot yaratish.
+Bot foydalanuvchilarga O‘zbek tilidagi kinolarni ko‘rsatadi, kod, janr, reyting yoki mamlakat bo‘yicha qidiradi,
+foydalanuvchilardan fikr va baho oladi, hamda admin tomonidan .mp4 fayl yuklanganda avtomatik tarzda yangi film qo‘shadi.
+
+⚙️ Texnologiyalar:
+
+Python 3.11+
+
+aiogram 3.x (Telegram API uchun)
+
+Supabase (PostgreSQL) yoki local JSON baza
+
+Replit secrets orqali: BOT_TOKEN, ADMIN_ID, SUPABASE_URL, SUPABASE_KEY
+
+📁 Loyiha struktura:
+main.py
+handlers/
+├── start_menu.py
+├── user_handlers.py
+├── admin_autoadd.py
+├── callback_logic.py
+database/
+├── db.py
+├── models.py
+├── review_manager.py
+utils/
+├── keyboards.py
+├── formatters.py
+└── config.py
+
+💠 Funksional imkoniyatlar:
+👤 1. Foydalanuvchi interfeysi:
+
+/start buyrug‘ida chiroyli Dark Netflix-style start menyu chiqadi:
+
+🎬 *Elite Kino Topar Bot’ga xush kelibsiz!*  
+Eng so‘nggi, eng mashhur va eng yuqori baholangan O‘ZBEK kinolarni toping 👇
+
+
+Inline tugmalar:
+
+🆕 Yangi qo‘shilgan
+🏆 Top reyting
+🎭 Janr bo‘yicha
+🌍 Mamlakat bo‘yicha
+🔢 Kod orqali kino topish
+
+
+Har bir film “card” formatda chiqadi:
+avval .mp4 video, keyin:
+
+🎬 Kino nomi  
+🗓 Yili | 🌍 Davlat | ⭐ Reyting  
+🎭 Janr | 👤 Aktyorlar  
+🧩 Tavsif
+
+
+Tugmalar:
+
+💬 Fikr yozish | 👀 Fikrlarni ko‘rish  
+💾 Saqlash | ⭐ Baholash  
+🎥 O‘xshash kinolar | 🎲 Tasodifiy
+
+
+“⭐ Baholash” — 1 dan 10 gacha bo‘lgan inline raqam tugmalari bilan ishlaydi.
+
+Foydalanuvchi baho berganda o‘rtacha reyting yangilanadi.
+
+🎞 2. Admin tizimi (Auto Upload)
+
+Admin .mp4 kino fayl yuboradi — bot avtomatik dialogni boshlaydi:
+
+Kino nomi?
+Yili?
+Janri?
+Davlati?
+Aktyorlar?
+Tavsif?
+Reyting (1–10)?
+Kino kodi (1–4 xonali raqam)?
+
+
+Bot barcha javoblarni yig‘ib, kino ma’lumotini saqlaydi:
+
+id | name | year | country | genre | actors | description | rating | code | video_file_id
+
+
+So‘ng:
+✅ Kino muvaffaqiyatli qo‘shildi! deb yozadi.
+
+🗂 3. Baza strukturalari:
+
+movies
+
+id | name | year | country | genre | actors | description | rating | code | video_file_id
+
+
+reviews
+
+id | movie_code | user_id | username | text | date
+
+
+users
+
+id | user_id | saved_movies[]
+
+🎯 4. Inline tugmalar logikasi:
+Tugma	Funksiya
+💬 Fikr yozish	Fikrni reply orqali yozdiradi
+👀 Fikrlarni ko‘rish	Fikrlar ro‘yxatini chiqaradi
+💾 Saqlash	Foydalanuvchi saved_moviesga qo‘shadi
+⭐ Baholash	1–10 oralig‘ida baho berish tizimi
+🎥 O‘xshash kinolar	Janr bo‘yicha tavsiya beradi
+🏆 Top-10	Reyting bo‘yicha eng yuqori kinolar
+🎲 Tasodifiy	Random kino tanlaydi
+💎 5. Dizayn talablari:
+
+“Dark Netflix” stili: qora fon, minimal emoji-lar, soyali matn, yumaloq inline tugmalar.
+
+Har javob “typing…” animatsiyasi bilan chiqadi.
+
+Baholash va fikr yozishdan so‘ng:
+
+“✅ Saqlandi”
+
+“⭐ Baho qabul qilindi”
+
+“💬 Fikringiz qo‘shildi!” xabarlari chiqadi.
+
+📜 6. Qo‘shimcha talablar:
+
+ADMIN_ID config’da belgilanadi.
+
+Admin emas foydalanuvchi .mp4 yuborsa — bot:
+“❌ Faqat admin yangi film qo‘sha oladi.”
+
+Har yangi qo‘shilgan kino “🆕 Yangi qo‘shilgan” bo‘limiga avtomatik tushadi.
+
+Baholash tizimi reviews dagi ballar asosida ratingni yangilaydi.
+
+Kodni Replitda python main.py buyrug‘i bilan ishga tushirish mumkin.
+
+🧩 Goal:
+Ushbu promt asosida ChatGPT yoki Replit AI:
+
+To‘liq Python aiogram bot kodini,
+
+Callback tugmalar logikasini,
+
+Admin upload tizimini,
+
+Fikr yozish + baholash funksiyalarini,
+
+Dark Netflix-style interfeys bilan birga ishlab chiqsin.
+
+Elite yakuniy natija:
+Replit’da botni ishga tushirganda foydalanuvchi vizual tarzda Netflix uslubida film tanlay olsin,
+admin esa .mp4 yuborish orqali avtomatik tarzda yangi film qo‘shsin.
+
+Har bir kino ostida — baho berish, fikr yozish, o‘xshash tavsiyalar va top-10 tizimi ishlasin.
