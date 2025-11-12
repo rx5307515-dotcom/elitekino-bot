@@ -4,22 +4,31 @@ from aiogram.filters import CommandStart
 from aiogram.fsm.context import FSMContext
 from database.models import User
 from utils.keyboards import get_main_menu_keyboard
+import logging
 
 router = Router()
+logger = logging.getLogger(__name__)
 
 
 @router.message(CommandStart())
 async def cmd_start(message: Message, state: FSMContext):
     """Start buyrug'i - Dark Netflix uslubida menyu"""
-    await state.clear()
-    
-    # Foydalanuvchini yaratish/olish
-    User.get_or_create_user(
-        user_id=message.from_user.id,
-        username=message.from_user.username or message.from_user.first_name
-    )
-    
-    await show_main_menu(message)
+    try:
+        logger.info(f"📨 /start buyrug'i qabul qilindi. User ID: {message.from_user.id}")
+        await state.clear()
+        
+        # Foydalanuvchini yaratish/olish
+        user = User.get_or_create_user(
+            user_id=message.from_user.id,
+            username=message.from_user.username or message.from_user.first_name
+        )
+        logger.info(f"✅ Foydalanuvchi yaratildi/topildi: {user}")
+        
+        await show_main_menu(message)
+        logger.info(f"✅ Asosiy menyu yuborildi")
+    except Exception as e:
+        logger.error(f"❌ /start xatosi: {e}", exc_info=True)
+        await message.answer("❌ Xatolik yuz berdi. Iltimos, qaytadan urinib ko'ring.")
 
 
 async def show_main_menu(message: Message):

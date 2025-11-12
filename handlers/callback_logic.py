@@ -22,8 +22,23 @@ router = Router()
 async def callback_main_menu(callback: CallbackQuery, state: FSMContext):
     """Asosiy menyuga qaytish"""
     await state.clear()
-    await callback.message.delete()
-    await show_main_menu(callback.message)
+    
+    welcome_text = """
+🎬 <b>Elite Kino Topar Bot'ga xush kelibsiz!</b>
+
+Eng so'nggi, eng mashhur va eng yuqori baholangan O'ZBEK kinolarni toping 👇
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+✨ <i>Premium kino platformasi</i>
+━━━━━━━━━━━━━━━━━━━━━━━━
+"""
+    
+    from utils.keyboards import get_main_menu_keyboard
+    await callback.message.edit_text(
+        welcome_text,
+        parse_mode="HTML",
+        reply_markup=get_main_menu_keyboard()
+    )
     await callback.answer()
 
 
