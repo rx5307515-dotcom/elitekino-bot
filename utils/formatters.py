@@ -1,13 +1,19 @@
 def format_movie_card(movie: dict) -> str:
     """Kino kartasini formatlash - Dark Netflix uslubida"""
-    rating_stars = "⭐" * int(float(movie.get('rating', 0)))
-    rating_display = f"{movie.get('rating', 'N/A')}/10 {rating_stars}" if movie.get('rating_count', 0) > 0 else "Hali baholanmagan"
+    rating = float(movie.get('rating', 0))
+    rating_count = movie.get('rating_count', 0)
+    
+    if rating > 0:
+        rating_stars = "⭐" * min(int(rating), 10)
+        rating_display = f"{rating}/10 {rating_stars} ({rating_count} ta baho)"
+    else:
+        rating_display = "Hali baholanmagan"
     
     text = f"""
 🎬 <b>{movie['name']}</b>
 
 🗓 <b>Yili:</b> {movie['year']} | 🌍 <b>Davlat:</b> {movie['country']}
-⭐ <b>Reyting:</b> {rating_display} ({movie.get('rating_count', 0)} ta baho)
+⭐ <b>Reyting:</b> {rating_display}
 🎭 <b>Janr:</b> {movie['genre']}
 👤 <b>Aktyorlar:</b> {movie['actors']}
 

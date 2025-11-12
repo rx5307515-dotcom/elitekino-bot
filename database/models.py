@@ -10,10 +10,10 @@ class Movie:
         cursor = conn.cursor()
         
         cursor.execute("""
-            INSERT INTO movies (name, year, country, genre, actors, description, rating, code, video_file_id)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            INSERT INTO movies (name, year, country, genre, actors, description, rating, rating_count, code, video_file_id)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             RETURNING id
-        """, (name, year, country, genre, actors, description, rating, code, video_file_id))
+        """, (name, year, country, genre, actors, description, rating, 1, code, video_file_id))
         
         movie_id = cursor.fetchone()['id']
         conn.commit()
@@ -59,7 +59,6 @@ class Movie:
         
         cursor.execute("""
             SELECT * FROM movies 
-            WHERE rating_count > 0
             ORDER BY rating DESC, rating_count DESC 
             LIMIT %s
         """, (limit,))
